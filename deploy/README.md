@@ -47,7 +47,9 @@ The authoritative DNS nameservers are `melody.ns.cloudflare.com` and `randy.ns.c
 | --- | --- | --- | --- | --- |
 | CNAME | `shyamautsavhall` | `3b2b60ba-1846-4622-8371-63fe67862766.cfargotunnel.com` | Proxied | Auto (300s) |
 
-The tunnel ingress uses the exact public hostname and service `http://127.0.0.1:80`. Existing tunnel routes and DNS records should be preserved. HTTPS uses the Cloudflare edge certificate. The old DNS record for recovery was a DNS-only CNAME to `buildwithcode915.github.io`, TTL Auto (300s).
+The tunnel ingress uses the exact public hostname and service `http://127.0.0.1:80`. Existing tunnel routes and DNS records should be preserved. HTTPS uses the Cloudflare edge certificate. The Cloudflare redirect rule `Shyama Utsav Hall HTTP to HTTPS` upgrades requests for this hostname to HTTPS with status 308, preserving the path and query string. The old DNS record for recovery was a DNS-only CNAME to `buildwithcode915.github.io`, TTL Auto (300s).
+
+On GitHub, the repository owner or an administrator must remove `shyamautsavhall.navdeepraushan.in` from Settings → Pages → Custom domain once the new HTTPS endpoint works and the redirect workflow has deployed. Leave the Pages source set to GitHub Actions, and test the original QR URL in a fresh browser session.
 
 ## Environment, logs and backups
 
