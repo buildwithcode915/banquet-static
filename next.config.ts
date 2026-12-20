@@ -1,7 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  output: 'export',
+  output: 'standalone',
+  poweredByHeader: false,
   trailingSlash: true,
   images: { unoptimized: true },
   turbopack: { root: process.cwd() }

@@ -1,8 +1,11 @@
-name: Deploy static site to GitHub Pages
+name: Publish legacy QR redirect
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'pages-redirect/**'
+      - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -20,19 +23,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Build static export
-        run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: pages-redirect
 
   deploy:
     environment:

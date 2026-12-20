@@ -1,6 +1,6 @@
 # Shyama Utsav Hall
 
-A standalone Next.js 16 / React 19 / TypeScript banquet website with a static export for temporary hosting.
+A server-capable Next.js 16 / React 19 / TypeScript banquet website, hosted on the Windows laptop through its existing Apache and Cloudflare Tunnel infrastructure.
 
 ## Local development
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3003.
+Open http://127.0.0.1:3004. The production service uses port 3003.
 
 ## Validate and build
 
@@ -19,15 +19,17 @@ Open http://localhost:3003.
 npm test
 npm run build
 npm run typecheck
+npm audit --audit-level=high
+npm start
 ```
 
-Upload the contents of `out/` to the domain's public root, including `_next/` and `assets/`. No Node server, database or API is needed on the host. `out/` is committed as a ready-to-upload deliverable; rebuild and commit it alongside source changes. Opening the HTML as a local file is not supported; use an HTTP server.
+The build creates `.next/standalone` with the public files and Next.js static assets. `npm start` serves it on `127.0.0.1:3003`; stop any running hosted instance before using that command on the production port.
+
+See [deployment instructions](deploy/README.md) for scheduled startup, releases, logging, DNS, backups, and rollback. The App Router supports server components, route handlers under `app/api/`, server actions, and future protected admin routes. Keep database credentials and private server code on the server. There is no database or admin panel required for the current enquiry website.
 
 ## GitHub Pages
 
-The `main` branch includes `.github/workflows/deploy-pages.yml`. Every push builds the Next.js static export and publishes it to GitHub Pages. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The first successful run will be available at `https://buildwithcode915.github.io/banquet-static/`.
-
-To use a custom subdomain such as `shayamautsavhall.navdeepraushan.in`, add that hostname under **Pages → Custom domain**, then create the DNS record Hostinger shows. GitHub will issue HTTPS after DNS points to Pages and the check completes. Do not add a `CNAME` file until the custom hostname is selected in Pages settings, because GitHub manages that file during the custom-domain setup.
+GitHub Pages publishes only `pages-redirect/index.html` for the printed QR URL `https://buildwithcode915.github.io/banquet-static/`. Its custom-domain field must be empty, Pages must remain enabled with GitHub Actions as the source, and the redirect points to `https://shyamautsavhall.navdeepraushan.in/`. The separate CI workflow validates the server application on pushes and pull requests. Deployments to the laptop use `deploy/release.ps1`.
 
 ## Features
 
@@ -51,4 +53,4 @@ To add real venue photos, put them in `public/assets/images/` and update the sli
 
 Business information and branding originally came from the Business OS public website. No unverified prices, capacity, reviews or amenities were added. The website is an enquiry experience, not an online booking or payment system.
 
-The GitHub repository contains this companion website only; it does not contain the Business OS backend or customer portal. Publishing the code to GitHub does not deploy the website to a hosting provider.
+The GitHub repository contains this companion website. Publishing code to GitHub runs CI and, for redirect changes, the Pages workflow. Deploy the production application separately on the laptop. All business materials and their generation scripts are tracked in `output/`.

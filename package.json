@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3003",
-    "build": "next build",
+    "dev": "next dev --hostname 127.0.0.1 -p 3004",
+    "build": "next build && node deploy/prepare-standalone.cjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.cjs"
+    "test": "node --test tests/*.test.cjs",
+    "start": "node deploy/start.cjs"
   },
   "dependencies": {
-    "next": "16.3.6",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
