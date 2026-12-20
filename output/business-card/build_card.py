@@ -2,7 +2,7 @@ from pathlib import Path
 from base64 import b64encode
 import html, subprocess, tempfile, os
 
-root=Path(r'D:\Projects\business-os\projects\banquet-static')
+root=Path(__file__).resolve().parents[2]
 out=root/'output'/'business-card'; out.mkdir(parents=True,exist_ok=True)
 brand=(root/'public'/'assets'/'brand-mark.png').read_bytes()
 stage=(root/'public'/'assets'/'images'/'inspiration-stage.webp').read_bytes()
@@ -120,9 +120,9 @@ master=f'''<svg xmlns="http://www.w3.org/2000/svg" width="7.5in" height="2.25in"
 svg_path=out/'shyama-utsav-hall-business-card.svg'; svg_path.write_text(master,encoding='utf-8')
 html_path=out/'render-temp.html'; pdf_path=out/'shyama-utsav-hall-business-card.pdf'
 html_path.write_text('<!doctype html><html><head><meta charset="utf-8"><title>Shyama Utsav Hall Business Card</title><style>@page{size:3.75in 2.25in;margin:0}html,body{margin:0;padding:0}.face{width:3.75in;height:2.25in;page-break-after:always}.face:last-child{page-break-after:auto}svg{display:block;width:100%;height:100%}</style></head><body><section class="face">'+front+'</section><section class="face">'+back+'</section></body></html>',encoding='utf-8')
-node=r'C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe'
+node='node'
 chrome=r'C:\Program Files\Google\Chrome\Application\chrome.exe'
-playwright=r'C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright'
+playwright='playwright'
 js="""const {chromium}=require(process.argv[1]); (async()=>{const b=await chromium.launch({headless:true,executablePath:process.argv[2],args:['--allow-file-access-from-files']});const p=await b.newPage();await p.goto('file:///'+process.argv[3].replaceAll('\\\\','/'),{waitUntil:'networkidle'});await p.pdf({path:process.argv[4],printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false});await b.close()})().catch(e=>{console.error(e);process.exit(1)})"""
 subprocess.run([node,'-e',js,playwright,chrome,str(html_path),str(pdf_path)],check=True)
 html_path.unlink(missing_ok=True)

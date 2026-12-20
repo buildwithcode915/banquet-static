@@ -1,6 +1,6 @@
 from pathlib import Path
 from PIL import Image, ImageFilter, ImageDraw
-p=Path(r'D:\Projects\business-os\projects\banquet-static\output\business-card')
+p=Path(__file__).resolve().parent
 front=Image.open(p/'qa-1.png').convert('RGBA')
 back=Image.open(p/'qa-2.png').convert('RGBA')
 pad=48; gap=42; shadow_blur=18; shadow_offset=12
