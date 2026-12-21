@@ -27,9 +27,9 @@ The build creates `.next/standalone` with the public files and Next.js static as
 
 See [deployment instructions](deploy/README.md) for scheduled startup, releases, logging, DNS, backups, and rollback. The App Router supports server components, route handlers under `app/api/`, server actions, and future protected admin routes. Keep database credentials and private server code on the server. There is no database or admin panel required for the current enquiry website.
 
-## GitHub Pages
+## Hosting
 
-GitHub Pages publishes only `pages-redirect/index.html` for the printed QR URL `https://buildwithcode915.github.io/banquet-static/`. Its custom-domain field must be empty, Pages must remain enabled with GitHub Actions as the source, and the redirect points to `https://shyamautsavhall.navdeepraushan.in/`. The separate CI workflow validates the server application on pushes and pull requests. Deployments to the laptop use `deploy/release.ps1`.
+The website runs on the laptop. GitHub Actions validates the application. The Pages deployment workflow was removed at the owner's request. Disabling the existing Pages publication requires a repository administrator. Once disabled, the printed github.io QR URL will stop working.
 
 ## Features
 
@@ -53,4 +53,4 @@ To add real venue photos, put them in `public/assets/images/` and update the sli
 
 Business information and branding originally came from the Business OS public website. No unverified prices, capacity, reviews or amenities were added. The website is an enquiry experience, not an online booking or payment system.
 
-The GitHub repository contains this companion website. Publishing code to GitHub runs CI and, for redirect changes, the Pages workflow. Deploy the production application separately on the laptop. All business materials and their generation scripts are tracked in `output/`.
+The GitHub repository contains this companion website. Publishing code to GitHub runs CI. Deploy the production application separately on the laptop. All business materials and their generation scripts are tracked in `output/`.

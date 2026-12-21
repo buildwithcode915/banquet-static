@@ -49,7 +49,7 @@ The authoritative DNS nameservers are `melody.ns.cloudflare.com` and `randy.ns.c
 
 The tunnel ingress uses the exact public hostname and service `http://127.0.0.1:80`. Existing tunnel routes and DNS records should be preserved. HTTPS uses the Cloudflare edge certificate. The Cloudflare redirect rule `Shyama Utsav Hall HTTP to HTTPS` upgrades requests for this hostname to HTTPS with status 308, preserving the path and query string. The old DNS record for recovery was a DNS-only CNAME to `buildwithcode915.github.io`, TTL Auto (300s).
 
-On GitHub, the repository owner or an administrator must remove `shyamautsavhall.navdeepraushan.in` from Settings → Pages → Custom domain once the new HTTPS endpoint works and the redirect workflow has deployed. Leave the Pages source set to GitHub Actions, and test the original QR URL in a fresh browser session.
+The owner requested complete removal of GitHub Pages, including its QR redirect. The Pages workflow has been removed. A repository administrator must unpublish or delete the Pages site in repository settings. This makes the printed github.io QR URL unavailable. The production domain continues through Cloudflare Tunnel to the laptop.
 
 ## Environment, logs and backups
 
