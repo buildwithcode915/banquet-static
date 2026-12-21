@@ -9,10 +9,10 @@ export default function Home() {
   return <>
   <BusinessSchema />
   <a className="skip-link" href="#main">Skip to content</a>
-  <div className="location-bar">SHYAMA COMPLEX <span>•</span> EKANGAR DIH, NALANDA <a href="https://rms.navdeepraushan.in/user/dashboard?section=halls">My bookings</a></div>
+  <div className="location-bar">SHYAMA COMPLEX <span>•</span> EKANGAR DIH, NALANDA</div>
   <header className="header">
     <a className="brand" href="#home" aria-label="Shyama Utsav Hall home"><img src="/assets/brand-mark.png" width="54" height="54" alt="" /><span>Shyama Utsav Hall<small>A PLACE FOR YOUR CELEBRATIONS</small></span></a>
-    <nav aria-label="Main navigation"><a href="#venue" data-hi="स्थान">The venue</a><a href="#celebrations" data-hi="समारोह">Celebrations</a><a href="#gallery" data-hi="गैलरी">Gallery</a><a className="nav-contact" href="#contact" data-hi="मुलाक़ात तय करें ↗">Plan a visit <span aria-hidden="true">↗</span></a><LanguageToggle /></nav>
+    <nav aria-label="Main navigation"><a href="#venue" data-hi="स्थान">The venue</a><a href="#celebrations" data-hi="समारोह">Celebrations</a><a href="#gallery" data-hi="गैलरी">Gallery</a><a className="nav-contact" href="#contact" data-hi="मुलाक़ात तय करें ↗">Plan a visit <span aria-hidden="true">↗</span></a><a className="nav-login" href="https://rms.navdeepraushan.in/login">Login</a><LanguageToggle /></nav>
   </header>
   <main id="main">
     <section className="hero wrap" id="home">

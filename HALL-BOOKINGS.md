@@ -1,6 +1,6 @@
 # Hall bookings
 
-The public website links to [Hall bookings](https://rms.navdeepraushan.in/user/dashboard?section=halls) in Rent Desk. RMS owns authentication, availability, bookings and deposits. The public site stores no customer records or login credentials.
+The public website links to [Login](https://rms.navdeepraushan.in/login) in Rent Desk. RMS owns authentication, availability, bookings and deposits. The public site stores no customer records or login credentials.
 
 1. Customers sign in or [create a customer account](https://rms.navdeepraushan.in/user/signup). After login, select **Hall bookings**. Give staff the account email and the 12-character reference shown there. The reference changes at midnight in India. Never provide a password.
 2. Staff with hall management access open [Party Hall Bookings](https://rms.navdeepraushan.in/admin/party-halls) and select the EKANGAR DIH branch. Before the first booking, add Shyama Utsav Hall once with the confirmed guest capacity.

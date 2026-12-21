@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 const translations: Record<string, string> = {
-  'My bookings': 'मेरी बुकिंग', 'SHYAMA COMPLEX': 'श्यामा कॉम्प्लेक्स', 'EKANGAR DIH, NALANDA': 'एकंगर डीह, नालंदा',
+  'Login': 'लॉगिन', 'SHYAMA COMPLEX': 'श्यामा कॉम्प्लेक्स', 'EKANGAR DIH, NALANDA': 'एकंगर डीह, नालंदा',
   'A PLACE FOR YOUR CELEBRATIONS': 'आपके समारोहों के लिए एक जगह', 'The venue': 'स्थान', Celebrations: 'समारोह', Gallery: 'गैलरी',
   'Plan a visit': 'मुलाक़ात तय करें', 'YOUR OCCASION. YOUR PEOPLE. YOUR MEMORIES.': 'आपका अवसर • आपके लोग • आपकी यादें',
   'Some moments': 'कुछ पल', 'deserve a': 'एक', 'special place.': 'खास जगह के हक़दार होते हैं।',

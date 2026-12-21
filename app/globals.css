@@ -335,8 +335,14 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #ad864c; outlin
 @media (max-width: 370px) { .slider-controls .slider-play { padding: 0 5px; } .slider-arrows button { min-width: 38px; margin-left: 3px; } }
 @media (prefers-reduced-motion: reduce) { .slider-slide { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .shloka-card { animation: none; } }
-.location-bar a { display: inline-block; margin-inline-start: 24px; font-size: 13px; letter-spacing: .4px; text-decoration: underline; text-underline-offset: 3px; color: #fff5df; }
+.nav-login { background: var(--wine); color: var(--paper); border-radius: 30px; padding: 12px 23px; font-weight: 600; }
+.nav-login:hover { background: #573654; text-decoration: none; }
+.header nav > a { white-space: nowrap; }
+@media (max-width: 960px) {
+  .header { flex-direction: column; gap: 16px; }
+}
 @media (max-width: 620px) {
-  .location-bar a { display: block; width: fit-content; margin: 6px auto 0; }
   .location-bar span { padding: 0 5px; }
+  .header nav { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; row-gap: 12px; }
+  .nav-login { padding: 8px 20px; }
 }
