@@ -87,11 +87,6 @@ p { color: var(--muted); }
 .event-grid p { font-size: 13px; }
 .services { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
 .services>div>p:not(.eyebrow) { max-width: 400px; margin: 25px 0; }
-.service-list article { display: flex; gap: 25px; border-bottom: 1px solid var(--line); padding: 24px 0; }
-.service-list article:first-child { padding-top: 0; }
-.service-list article>span { padding-top: 7px; color: var(--gold); font-size: 11px; }
-.service-list h3 { font-size: 24px; }
-.service-list p { margin-top: 9px; font-size: 13px; }
 .gallery-section { background: #eee7db; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; perspective: 1000px; }
 .gallery-grid figure { transition: transform .4s; }
@@ -346,3 +341,8 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #ad864c; outlin
   .header nav { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; row-gap: 12px; }
   .nav-login { padding: 8px 20px; }
 }
+
+.hall-options { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); column-gap: 24px; align-self: start; }
+.hall-options li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.hall-options li::before { content: '✦'; color: var(--gold); }
+html[lang="hi"] .hall-options [lang="en"], html:not([lang="hi"]) .hall-options [lang="hi"] { display: none; }
