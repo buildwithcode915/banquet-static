@@ -101,6 +101,8 @@ def back_svg():
  p.append('<text x="56" y="154" font-family="Arial,sans-serif" font-size="6.3" fill="#261c1c">Ekangar Dih, Nalanda, Bihar - 801301</text>')
  p.append('<text x="56" y="163" font-family="Arial,sans-serif" font-size="5.7" fill="#69564d">Address  |  <tspan font-family="Mangal,Kokila,serif">पता</tspan></text>')
  # illustrative venue drawing and sign
+ qr_uri='data:image/png;base64,'+b64encode((out.parent/'quotation'/'Hall-QR.png').read_bytes()).decode()
+ p.append(f'<image href="{qr_uri}" x="171" y="50" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>')
  p.append(facade())
  p.append('<rect x="262" y="77" width="48" height="27" rx="2" fill="#fff4d9" stroke="#bd8b37" stroke-width=".8"/><image href="'+brand_uri+'" x="278" y="78" width="15" height="15"/><text x="286" y="99" text-anchor="middle" font-family="Georgia,serif" font-size="5.3" font-weight="bold" fill="#76180f">SHYAMA</text><text x="286" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-size="3.8" letter-spacing=".5" fill="#76180f">UTSAV HALL</text>')
  # website and curved burgundy footer panel
